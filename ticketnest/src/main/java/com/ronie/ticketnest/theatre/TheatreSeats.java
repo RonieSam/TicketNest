@@ -1,6 +1,6 @@
-package com.ronie.ticketnest.theater;
+package com.ronie.ticketnest.theatre;
 
-public class TheaterSeats {
+public class TheatreSeats {
 	private Long id;
 	private int rowNumber;
 	private int columnNumber;

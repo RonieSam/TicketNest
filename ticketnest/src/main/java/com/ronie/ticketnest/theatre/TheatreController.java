@@ -1,4 +1,4 @@
-package com.ronie.ticketnest.theater;
+package com.ronie.ticketnest.theatre;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-public class TheaterController {
+public class TheatreController {
 	
 //	@GetMapping("/theaters/list")
 //	public ResponseEntity<List<Theaters>> getTheaters() {

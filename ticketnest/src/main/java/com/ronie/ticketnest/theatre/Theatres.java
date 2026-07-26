@@ -1,4 +1,4 @@
-package com.ronie.ticketnest.theater;
+package com.ronie.ticketnest.theatre;
 
 import java.time.LocalDateTime;
 
@@ -14,7 +14,7 @@ import jakarta.validation.constraints.Size;
 
 
 @Entity
-public class Theaters {
+public class Theatres {
 	@GeneratedValue @Id
 	private Long id;
 	@NotEmpty @Size(min=3,max=20)
@@ -31,7 +31,7 @@ public class Theaters {
 	private int capacity;
 	private String screenType;
 	LocalDateTime registeredAt;
-	public Theaters(@NotEmpty @Size(min = 3, max = 20) String name, @NotEmpty @Size(min = 3, max = 15) String city,
+	public Theatres(@NotEmpty @Size(min = 3, max = 20) String name, @NotEmpty @Size(min = 3, max = 15) String city,
 			Users owner, @NotEmpty String location, int capacity, String screenType) {
 		super();
 		this.name = name;
