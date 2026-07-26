@@ -39,7 +39,6 @@ public class AuthService {
 			authManager.authenticate(new UsernamePasswordAuthenticationToken(email,password));
 		}
 		catch(Exception e) {
-			e.printStackTrace();
 			throw e;
 		}
 		Users user=userRepository.findByEmail(email);
@@ -90,7 +89,6 @@ public class AuthService {
 	        return Optional.of(refreshToken);
 
 	    } catch (Exception e) {
-	    		e.printStackTrace();
 	    		return Optional.empty();
 	        
 	    }

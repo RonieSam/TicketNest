@@ -10,6 +10,9 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
+import com.ronie.ticketnest.exception.InvalidTokenException;
+import com.ronie.ticketnest.exception.TokenExpiredException;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
@@ -47,23 +50,35 @@ public class JwtFilter extends OncePerRequestFilter {
 				}
 			}
 		}
-		if(token!=null) {
-			email=jwtService.extractUserEmail(token);
-		}
-		
-		if(email!=null) {
-			UserDetails userDetails=userDetailsService.loadUserByUsername(email);
-			if(email.equals(userDetails.getUsername())&&!jwtService.isTokenExpired(token)) {
-				UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken=new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
-				usernamePasswordAuthenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-				SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
-				
+		try {
+			if(token!=null) {
+				email=jwtService.extractUserEmail(token);
 			}
-			
+
+			if(email!=null) {
+				UserDetails userDetails=userDetailsService.loadUserByUsername(email);
+				if(email.equals(userDetails.getUsername())&&!jwtService.isTokenExpired(token)) {
+					UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken=new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
+					usernamePasswordAuthenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+					SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
+
+				}
+
+			}
+		} catch (TokenExpiredException | InvalidTokenException e) {
+		    SecurityContextHolder.clearContext();
+
+		    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+		    response.setContentType("text/plain");
+		    response.getWriter().write(e.getMessage());
+
+		    return;
 		}
 		filterChain.doFilter(request, response);
 		
 		
 	}
+	
+
 	
 }

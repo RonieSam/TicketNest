@@ -8,8 +8,12 @@ import org.springframework.http.ResponseCookie;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
+import com.ronie.ticketnest.exception.InvalidTokenException;
+import com.ronie.ticketnest.exception.TokenExpiredException;
 import com.ronie.ticketnest.user.Users;
 
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.PostConstruct;
@@ -82,21 +86,33 @@ public class JwtService {
 	}
 	
 	public String extractUserEmail(String token) {
-		return Jwts.parser()
-				.verifyWith(secretKey)
-				.build()
-				.parseSignedClaims(token)
-				.getPayload()
-				.getSubject();
+		try {
+			return Jwts.parser()
+					.verifyWith(secretKey)
+					.build()
+					.parseSignedClaims(token)
+					.getPayload()
+					.getSubject();
+		} catch (ExpiredJwtException e) {
+			throw new TokenExpiredException("Token has expired.");
+		} catch (JwtException | IllegalArgumentException e) {
+			throw new InvalidTokenException("Token is invalid.");
+		}
 	}
 	
 	public boolean  isTokenExpired(String token) {
-		Date expiration= Jwts.parser()
+		try {
+			Date expiration = Jwts.parser()
 					.verifyWith(secretKey)
 					.build()
 					.parseSignedClaims(token)
 					.getPayload()
 					.getExpiration();
-		return new Date().after(expiration);
+			return new Date().after(expiration);
+		} catch (ExpiredJwtException e) {
+			return true;
+		} catch (JwtException | IllegalArgumentException e) {
+			throw new InvalidTokenException("Token is invalid.");
+		}
 	}
 }
