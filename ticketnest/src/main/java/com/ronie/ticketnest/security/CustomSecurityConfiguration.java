@@ -31,6 +31,8 @@ public class CustomSecurityConfiguration {
 				.csrf(customizer->customizer.disable())
 				.authorizeHttpRequests(request->request
 						.requestMatchers("/auth/login","/auth/signup","/auth/refresh","/h2-console/**").permitAll()
+						.requestMatchers("/admin/**").hasRole("ADMIN")
+						.requestMatchers("/theater/**").hasAnyRole("ADMIN","THEATER_OWNER")
 						.anyRequest().authenticated())
 				.headers(headers ->
 					headers.frameOptions(frame -> frame.disable())

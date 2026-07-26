@@ -19,66 +19,64 @@ import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-
 @Component
 public class JwtFilter extends OncePerRequestFilter {
 
 	JwtService jwtService;
 	UserDetailsService userDetailsService;
-	
-	public JwtFilter(JwtService jwtService,UserDetailsService userDetailsService) {
-		this.jwtService=jwtService;
-		this.userDetailsService=userDetailsService;
+
+	public JwtFilter(JwtService jwtService, UserDetailsService userDetailsService) {
+		this.jwtService = jwtService;
+		this.userDetailsService = userDetailsService;
 	}
-	
+
 	@Override
 	protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
 			throws ServletException, IOException {
 		if (request.getRequestURI().startsWith("/auth")) {
-	        filterChain.doFilter(request, response);
-	        return;
-	    }
-		
-		String email=null;
-		String token=null;
-		
-		if(request.getCookies()!=null) {
-			Cookie[] cookies=request.getCookies();
-			for(Cookie c:cookies) {
-				if("AccessToken".equals(c.getName())) {
-					token=c.getValue();
+			filterChain.doFilter(request, response);
+			return;
+		}
+
+		String email = null;
+		String token = null;
+
+		if (request.getCookies() != null) {
+			Cookie[] cookies = request.getCookies();
+			for (Cookie c : cookies) {
+				if ("AccessToken".equals(c.getName())) {
+					token = c.getValue();
 				}
 			}
 		}
 		try {
-			if(token!=null) {
-				email=jwtService.extractUserEmail(token);
+			if (token != null) {
+				email = jwtService.extractUserEmail(token);
 			}
 
-			if(email!=null) {
-				UserDetails userDetails=userDetailsService.loadUserByUsername(email);
-				if(email.equals(userDetails.getUsername())&&!jwtService.isTokenExpired(token)) {
-					UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken=new UsernamePasswordAuthenticationToken(userDetails,null,userDetails.getAuthorities());
-					usernamePasswordAuthenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+			if (email != null) {
+				UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+				if (email.equals(userDetails.getUsername()) && !jwtService.isTokenExpired(token)) {
+					UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(
+							userDetails, null, userDetails.getAuthorities());
+					usernamePasswordAuthenticationToken
+							.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 					SecurityContextHolder.getContext().setAuthentication(usernamePasswordAuthenticationToken);
 
 				}
 
 			}
 		} catch (TokenExpiredException | InvalidTokenException e) {
-		    SecurityContextHolder.clearContext();
+			SecurityContextHolder.clearContext();
 
-		    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-		    response.setContentType("text/plain");
-		    response.getWriter().write(e.getMessage());
+			response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+			response.setContentType("text/plain");
+			response.getWriter().write(e.getMessage());
 
-		    return;
+			return;
 		}
 		filterChain.doFilter(request, response);
-		
-		
-	}
-	
 
-	
+	}
+
 }

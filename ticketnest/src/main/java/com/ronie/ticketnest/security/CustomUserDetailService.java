@@ -1,7 +1,9 @@
 package com.ronie.ticketnest.security;
 
 import java.util.ArrayList;
+import java.util.List;
 
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -27,8 +29,8 @@ public class CustomUserDetailService implements UserDetailsService{
 		 if(user==null) {
 			 throw new UsernameNotFoundException("Email does not exist");
 		 }
-		 return new User(user.getEmail(),user.getPasswordHash(),new ArrayList<>());
-	}
+		 return new User(user.getEmail(),user.getPasswordHash(),List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name())));
+	}	
 	
 
 
