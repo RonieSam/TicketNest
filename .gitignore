@@ -1,0 +1,43 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Environment Files
+.env
+.env.local
+.env.production
+.env.development
+
+# Node
+node_modules/
+
+# Build
+dist/
+build/
+
+# Next.js
+.next/
+out/
+
+# Spring Boot
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# Java
+*.class
+
+# Coverage
+coverage/
+
+# Misc
+*.swp
+
+.metadata
