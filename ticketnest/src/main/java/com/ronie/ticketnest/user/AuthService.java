@@ -4,9 +4,11 @@ import java.util.Optional;
 
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.ronie.ticketnest.exception.InvalidTokenException;
 import com.ronie.ticketnest.security.JwtService;
 import com.ronie.ticketnest.security.RefreshTokenRepository;
 import com.ronie.ticketnest.security.RefreshTokens;
@@ -14,6 +16,7 @@ import com.ronie.ticketnest.security.RefreshTokens;
 import jakarta.persistence.EntityExistsException;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.transaction.Transactional;
 
 
@@ -92,6 +95,37 @@ public class AuthService {
 	    		return Optional.empty();
 	        
 	    }
+	}
+	
+	public void logout(HttpServletRequest request,HttpServletResponse response) {
+		String token = null;
+
+	    if (request.getCookies() != null) {
+	        for (Cookie cookie : request.getCookies()) {
+	            if ("RefreshToken".equals(cookie.getName())) {
+	                token = cookie.getValue();
+	                break;
+	            }
+	        }
+	    }
+	  
+	    if (token != null) {
+	        refreshTokenRepository.deleteByRefreshToken(token);
+	    }
+	    clearCookie(response,"RefreshToken","/auth/refresh");
+	    clearCookie(response,"AccessToken","/");
+		SecurityContextHolder.clearContext();
+		
+	}
+	
+	private void clearCookie(HttpServletResponse response, String name, String path) {
+	    Cookie cookie = new Cookie(name, "");
+	    cookie.setHttpOnly(true);
+	    cookie.setSecure(false); // true in production (HTTPS)
+	    cookie.setPath(path);
+	    cookie.setMaxAge(0);
+
+	    response.addCookie(cookie);
 	}
 	
 	@Transactional
