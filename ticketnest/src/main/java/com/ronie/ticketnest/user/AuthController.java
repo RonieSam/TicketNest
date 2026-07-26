@@ -17,6 +17,7 @@ import com.ronie.ticketnest.security.JwtService;
 import com.ronie.ticketnest.security.RefreshTokens;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 
 @Controller
@@ -55,6 +56,8 @@ public class AuthController {
 	            .header(HttpHeaders.SET_COOKIE, refreshCookie)
 	            .body(userResponse);	
 	}
+	
+	
 	
 	@PostMapping("/auth/signup")
 	public ResponseEntity<UserResponseDTO> signUpUser(@Valid @RequestBody CreateUserRequestDTO createUserRequest){
@@ -101,6 +104,14 @@ public class AuthController {
 	            .header(HttpHeaders.SET_COOKIE, refreshCookie)
 	            .build();
 	}
+		
+	@PostMapping("/auth/logout")
+	public ResponseEntity<Void> logout(HttpServletRequest request,HttpServletResponse response){
+		authService.logout(request, response);
+		return ResponseEntity.noContent()
+				.build();
+	}
+	
 	
 	
 

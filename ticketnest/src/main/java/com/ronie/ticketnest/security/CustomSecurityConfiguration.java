@@ -30,7 +30,7 @@ public class CustomSecurityConfiguration {
 		return http
 				.csrf(customizer->customizer.disable())
 				.authorizeHttpRequests(request->request
-						.requestMatchers("/auth/login","/auth/signup","/auth/refresh","/h2-console/**").permitAll()
+						.requestMatchers("/auth/login","/auth/signup","/auth/refresh","/auth/logout","/h2-console/**").permitAll()
 						.anyRequest().authenticated())
 				.headers(headers ->
 					headers.frameOptions(frame -> frame.disable())
