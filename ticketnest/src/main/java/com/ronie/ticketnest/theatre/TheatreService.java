@@ -7,6 +7,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.ronie.ticketnest.security.CustomUserDetails;
 import com.ronie.ticketnest.user.UserRepository;
 import com.ronie.ticketnest.user.Users;
 
@@ -25,15 +26,15 @@ public class TheatreService {
 		this.userRepository=userRepository;
 	}
 	
-	public List<TheatreResponse> getTheatres(){
-		Users user=getAuthenticatedUser();
-		List<Theatres> theatres=theatreRepository.findAllByOwner(user);
+	public List<TheatreResponse> getTheatreList(){
+		CustomUserDetails user=getAuthenticatedUser();
+		List<Theatres> theatres=theatreRepository.findAllByOwnerId(user.getId());
 		return theatres.stream().map(TheatreMapper::toResponse).toList();
 	}
 	
 	public TheatreResponse getThreatre(Long id) {
-		Users user=getAuthenticatedUser();
-		Theatres theatre=theatreRepository.findByOwnerAndId(user, id);
+		CustomUserDetails user=getAuthenticatedUser();
+		Theatres theatre=theatreRepository.findByOwnerIdAndId(user.getId(), id);
 		if (theatre == null) {
 		    throw new EntityNotFoundException("Theatre not found");
 		}
@@ -41,15 +42,15 @@ public class TheatreService {
 	}
 	
 	public TheatreResponse createTheatre(CreateTheatreDTO theatreDto) {
-		Users user=getAuthenticatedUser();
-		Theatres theatre=new Theatres(theatreDto.name(),theatreDto.city(),user,theatreDto.location(),theatreDto.capacity(),theatreDto.screenType());
+		Users user=getAuthenticatedUserEntity();
+		Theatres theatre=new Theatres(theatreDto.name(),theatreDto.city(),user,theatreDto.location(),theatreDto.capacity(),theatreDto.screenType(),theatreDto.seatsPerRow(),theatreDto.rows());
 		Theatres saved = theatreRepository.save(theatre);
 		return TheatreMapper.toResponse(saved);
 	}
 	
 	public void deleteTheatre(long id) {
-		Users user=getAuthenticatedUser();
-		Theatres theatre = theatreRepository.findByOwnerAndId(user, id);
+		CustomUserDetails user=getAuthenticatedUser();
+		Theatres theatre = theatreRepository.findByOwnerIdAndId(user.getId(), id);
 
 		if (theatre == null) {
 		    throw new EntityNotFoundException("Theatre not found");
@@ -59,12 +60,15 @@ public class TheatreService {
 		
 	}
 	
-	private Users getAuthenticatedUser() {
+	private CustomUserDetails getAuthenticatedUser() {
 		Authentication authentication=SecurityContextHolder.getContext().getAuthentication();
-		String email=authentication.getName();
-		Users user=userRepository.findByEmail(email);
-		if(user==null)throw new UsernameNotFoundException("User not found");
+		CustomUserDetails user=(CustomUserDetails) authentication.getPrincipal();
 		return user;
+	}
+	
+	private Users getAuthenticatedUserEntity() {
+	    Long userId = getAuthenticatedUser().getId();
+	    return userRepository.getReferenceById(userId);
 	}
 	
 	

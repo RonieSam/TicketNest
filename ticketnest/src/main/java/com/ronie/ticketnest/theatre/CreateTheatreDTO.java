@@ -14,7 +14,9 @@ public record CreateTheatreDTO(
 	@NotNull
 	int capacity,
 	@NotBlank
-	String screenType
+	String screenType,
+	int rows,
+	int seatsPerRow
 ) {}
 
 

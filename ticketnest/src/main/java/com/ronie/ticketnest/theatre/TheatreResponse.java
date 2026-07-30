@@ -18,5 +18,7 @@ public record TheatreResponse(
 		@NotNull
 		int capacity,
 		@NotBlank
-		String screenType
+		String screenType,
+		int rows,
+		int seatsPerRow
 ) {}

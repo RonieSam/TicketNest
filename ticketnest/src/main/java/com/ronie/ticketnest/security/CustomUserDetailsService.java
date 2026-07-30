@@ -15,21 +15,21 @@ import com.ronie.ticketnest.user.Users;
 
 
 @Service
-public class CustomUserDetailService implements UserDetailsService{
+public class CustomUserDetailsService implements UserDetailsService{
 	
 	private final UserRepository userRepo;
 	
-	 public CustomUserDetailService(UserRepository userRepo) {
+	 public CustomUserDetailsService(UserRepository userRepo) {
 	        this.userRepo = userRepo;
 	 }
 	 
 	@Override
-	public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
+	public CustomUserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
 		 Users user=userRepo.findByEmail(email);
 		 if(user==null) {
 			 throw new UsernameNotFoundException("Email does not exist");
 		 }
-		 return new User(user.getEmail(),user.getPasswordHash(),List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name())));
+		 return new CustomUserDetails(user);
 	}	
 	
 

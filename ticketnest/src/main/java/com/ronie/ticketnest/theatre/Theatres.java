@@ -29,10 +29,12 @@ public class Theatres {
 	@NotEmpty
 	private String location;
 	private int capacity;
+	private  int rows;
+	private int seatsPerRow;
 	private String screenType;
 	LocalDateTime registeredAt;
 	public Theatres(@NotEmpty @Size(min = 3, max = 20) String name, @NotEmpty @Size(min = 3, max = 15) String city,
-			Users owner, @NotEmpty String location, int capacity, String screenType) {
+			Users owner, @NotEmpty String location, int capacity, String screenType,int seatsPerRow,int rows) {
 		super();
 		this.name = name;
 		this.city = city;
@@ -40,7 +42,11 @@ public class Theatres {
 		this.location = location;
 		this.capacity = capacity;
 		this.screenType = screenType;
+		this.rows=rows;
+		this.seatsPerRow=seatsPerRow;
 	}
+	
+	public Theatres() {}
 	public String getName() {
 		return name;
 	}
@@ -70,6 +76,19 @@ public class Theatres {
 	}
 	public void setCapacity(int capacity) {
 		this.capacity = capacity;
+	}
+	
+	public int getRows() {
+		return rows;
+	}
+	public void setRows(int rows) {
+		this.rows = rows;
+	}
+	public int getSeatsPerRow() {
+		return seatsPerRow;
+	}
+	public void setSeatsPerRow(int seatsPerRow) {
+		this.seatsPerRow = seatsPerRow;
 	}
 	public String getScreenType() {
 		return screenType;

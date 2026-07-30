@@ -23,9 +23,9 @@ import jakarta.servlet.http.HttpServletResponse;
 public class JwtFilter extends OncePerRequestFilter {
 
 	JwtService jwtService;
-	UserDetailsService userDetailsService;
+	CustomUserDetailsService userDetailsService;
 
-	public JwtFilter(JwtService jwtService, UserDetailsService userDetailsService) {
+	public JwtFilter(JwtService jwtService, CustomUserDetailsService userDetailsService) {
 		this.jwtService = jwtService;
 		this.userDetailsService = userDetailsService;
 	}
@@ -55,7 +55,7 @@ public class JwtFilter extends OncePerRequestFilter {
 			}
 
 			if (email != null) {
-				UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+				CustomUserDetails userDetails = userDetailsService.loadUserByUsername(email);
 				if (email.equals(userDetails.getUsername()) && !jwtService.isTokenExpired(token)) {
 					UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken = new UsernamePasswordAuthenticationToken(
 							userDetails, null, userDetails.getAuthorities());

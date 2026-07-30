@@ -13,8 +13,9 @@ public class TheatreMapper {
                 theatre.getCity(),
                 theatre.getLocation(),
                 theatre.getCapacity(),
-                theatre.getScreenType()
-            
+                theatre.getScreenType(),
+                theatre.getRows(),
+                theatre.getSeatsPerRow()
         );
     }
 }

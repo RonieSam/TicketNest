@@ -7,12 +7,18 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import jakarta.persistence.EntityExistsException;
+import jakarta.persistence.EntityNotFoundException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 	@ExceptionHandler(TokenExpiredException.class)
 	public ResponseEntity<ErrorResponse> handleTokenExpired(TokenExpiredException ex) {
 		return build(HttpStatus.UNAUTHORIZED, ex.getMessage());
+	}
+	
+	@ExceptionHandler(EntityNotFoundException.class)
+	public ResponseEntity<ErrorResponse> handleEntityNotFound(EntityNotFoundException ex){
+		return build(HttpStatus.NOT_FOUND,ex.getMessage());
 	}
 
 	@ExceptionHandler(InvalidTokenException.class)

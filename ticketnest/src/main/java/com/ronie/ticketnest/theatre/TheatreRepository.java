@@ -7,6 +7,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.ronie.ticketnest.user.Users;
 
 public interface TheatreRepository extends JpaRepository<Theatres,Long>{
-	List<Theatres> findAllByOwner(Users owner);
-	Theatres findByOwnerAndId(Users owner,long id);
+	List<Theatres> findAllByOwnerId(Long ownerId);
+	Theatres findByOwnerIdAndId(Long ownerId,long id);
 }
