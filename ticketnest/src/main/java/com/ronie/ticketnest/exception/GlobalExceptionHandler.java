@@ -1,5 +1,7 @@
 package com.ronie.ticketnest.exception;
 
+import java.nio.file.AccessDeniedException;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
@@ -14,6 +16,11 @@ public class GlobalExceptionHandler {
 	@ExceptionHandler(TokenExpiredException.class)
 	public ResponseEntity<ErrorResponse> handleTokenExpired(TokenExpiredException ex) {
 		return build(HttpStatus.UNAUTHORIZED, ex.getMessage());
+	}
+	
+	@ExceptionHandler(AccessDeniedException.class)
+	public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex){
+		return build(HttpStatus.UNAUTHORIZED,ex.getMessage());
 	}
 	
 	@ExceptionHandler(EntityNotFoundException.class)
