@@ -1,7 +1,7 @@
 package com.ronie.ticketnest.movieshow;
 
 public class MovieShowSeats {
-	private long id;
+	private Long id;
 	private int rowNumber;
 	private int columnNumber;
 	private String label;

@@ -3,6 +3,8 @@ package com.ronie.ticketnest.movieshow;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.ronie.ticketnest.theatre.Theatres;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -20,7 +22,7 @@ public class MovieShows {
 	private Long id;
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "theatre_id", nullable = false)
-	private long TheatreId;
+	private Theatres theatre;
 	
 	@Email @NotEmpty
 	private String contactEmail;
@@ -28,7 +30,7 @@ public class MovieShows {
 	private double  price;
 	private LocalDateTime startTime;
 	private LocalDateTime endTime;
-	private List<MovieShowSeats> eventSeats;
+//	private List<MovieShowSeats> eventSeats;
 	
 	
 }

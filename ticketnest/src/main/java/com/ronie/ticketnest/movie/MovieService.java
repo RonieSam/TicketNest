@@ -17,13 +17,13 @@ public class MovieService {
 	}
 	
 	public List<MovieResponse> search(MovieSearchRequest request) {
-
         List<Movies> movies= movieRepository.findAll(
                 MovieSpecification.search(request)
         );
         return movies.stream().map(MovieMapper::toResponse).toList();
-
     }
+	
+	
 	
 	public MovieResponse getMovie(Long id){
 		Movies movie=movieRepository.findById(id).orElseThrow(()->new EntityNotFoundException("Movie not found"));

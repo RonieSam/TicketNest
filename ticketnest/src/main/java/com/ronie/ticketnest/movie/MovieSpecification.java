@@ -14,7 +14,7 @@ public class MovieSpecification {
 		    if(request.title()!=null&&!request.title().isBlank()) {
 		    		predicates.add(
 		    				cb.like(
-		    						cb.lower(root.get("movie").get("title")), 
+		    						cb.lower(root.get("title")), 
 		    						"%"+request.title().toLowerCase()+"%"
 		    						)
 		    				);
@@ -22,7 +22,7 @@ public class MovieSpecification {
 		    if(request.genre()!=null&&!request.genre().isBlank()) {
 	    		predicates.add(
 	    				cb.like(
-	    						cb.lower(root.get("movie").get("genre")), 
+	    						cb.lower(root.get("genre")), 
 	    						"%"+request.genre().toLowerCase()+"%"
 	    						)
 	    				);
@@ -30,7 +30,7 @@ public class MovieSpecification {
 	    		if(request.language()!=null&&!request.language().isBlank()) {
 	        		predicates.add(
 	        				cb.like(
-	        						cb.lower(root.get("movie").get("language")), 
+	        						cb.lower(root.get("language")), 
 	        						"%"+request.language().toLowerCase()+"%"
 	        						)
 	        				);

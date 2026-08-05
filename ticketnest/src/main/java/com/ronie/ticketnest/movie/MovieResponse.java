@@ -15,7 +15,7 @@ public record MovieResponse(
 		@NotEmpty
 		Genre genre,
 		@NotNull
-		Duration duration,
+		int duration,
 		@NotEmpty
 		String posterUrl,
 		@NotEmpty
