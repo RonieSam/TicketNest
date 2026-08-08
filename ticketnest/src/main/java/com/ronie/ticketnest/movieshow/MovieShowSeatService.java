@@ -27,4 +27,6 @@ public class MovieShowSeatService {
 		seatRepository.saveAll(seats);
 		return seats;
 	}
+	
+	
 }

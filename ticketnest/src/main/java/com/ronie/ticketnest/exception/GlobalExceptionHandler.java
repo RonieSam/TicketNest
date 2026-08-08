@@ -27,6 +27,12 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ErrorResponse> handleEntityNotFound(EntityNotFoundException ex){
 		return build(HttpStatus.NOT_FOUND,ex.getMessage());
 	}
+	
+	@ExceptionHandler(InsufficientAmountException.class)
+	public ResponseEntity<ErrorResponse> handleEntityNotFound(InsufficientAmountException ex){
+		return build(HttpStatus.PAYMENT_REQUIRED,ex.getMessage());
+	}
+
 
 	@ExceptionHandler(InvalidTokenException.class)
 	public ResponseEntity<ErrorResponse> handleInvalidToken(InvalidTokenException ex) {

@@ -48,6 +48,7 @@ public class MovieShowService {
 		return MovieShowMapper.toResponse(show);
 	}
 	
+	
 	public MovieShowResponse getMovieShow(Long id) {
 		MovieShows show=movieShowRepository.findById(id).orElseThrow(()->new EntityNotFoundException("movie show  not found"));
 		return MovieShowMapper.toResponse(show);
