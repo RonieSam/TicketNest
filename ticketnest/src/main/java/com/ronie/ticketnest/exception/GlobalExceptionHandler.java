@@ -48,6 +48,11 @@ public class GlobalExceptionHandler {
 	public ResponseEntity<ErrorResponse> handleBadCredentials(BadCredentialsException ex) {
 		return build(HttpStatus.UNAUTHORIZED, "Invalid email or password.");
 	}
+	
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<ErrorResponse> handleBadCredentials(IllegalArgumentException ex) {
+		return build(HttpStatus.BAD_REQUEST, ex.getMessage());
+	}
 
 	@ExceptionHandler(UserAlreadyExistsException.class)
 	public ResponseEntity<ErrorResponse> handleUserExists(UserAlreadyExistsException ex) {

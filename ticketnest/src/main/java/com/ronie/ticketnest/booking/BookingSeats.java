@@ -30,6 +30,8 @@ public class BookingSeats {
 		this.booking = booking;
 		this.movieShowSeat = movieShowSeat;
 	}
+	
+	public BookingSeats(){}
 
 	public Long getId() {
 		return id;

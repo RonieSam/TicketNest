@@ -41,11 +41,11 @@ public class BookingService {
 	@Transactional
 	public BookingResponse createBooking(BookingCreationDTO request) {
 		Users user=getAuthenticatedUserEntity();
-		MovieShows  show=movieShowRepository.findById(request.movieId()).orElseThrow(()->new EntityNotFoundException("show not found"));
+		MovieShows  show=movieShowRepository.findById(request.showId()).orElseThrow(()->new EntityNotFoundException("show not found"));
 		double calculatedPrice=show.getPrice()*request.movieSeatIds().size()*1.10;
 		if(calculatedPrice>request.amount())throw new InsufficientAmountException("amount not sufficient");
 		Bookings booking=new Bookings(user,show,calculatedPrice);
-		List<MovieShowSeats> seats=movieShowSeatRepository.findAllByIdInAndMovieShowIdAndStatus(request.movieSeatIds(),request.movieId(),MovieShowSeatStatus.AVAILABLE);
+		List<MovieShowSeats> seats=movieShowSeatRepository.findAllByIdInAndMovieShowIdAndStatus(request.movieSeatIds(),request.showId(),MovieShowSeatStatus.AVAILABLE);
 		if(seats.size()!=request.movieSeatIds().size())throw  new IllegalArgumentException("one or more seats are not avaiable");
 		
 		seats.forEach(seat -> {

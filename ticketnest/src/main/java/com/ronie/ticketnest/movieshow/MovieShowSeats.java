@@ -15,7 +15,6 @@ public class MovieShowSeats {
 	private int rowNumber;
 	private int columnNumber;
 	private String label;
-	
 	@ManyToOne(optional=false)
 	@JoinColumn(name="movie_show_id",nullable=false)
 	private MovieShows movieShow;

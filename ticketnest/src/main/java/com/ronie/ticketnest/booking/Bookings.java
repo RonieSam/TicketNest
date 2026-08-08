@@ -9,6 +9,8 @@ import com.ronie.ticketnest.user.Users;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
@@ -39,6 +41,7 @@ public class Bookings {
 	
 	private double amount;
 	private LocalDateTime bookedAt;
+	@Enumerated(EnumType.STRING)
 	private BookingStatus status;
 	public Bookings(@NotNull Users user, @NotNull MovieShows movieShow,double amount) {
 		super();
@@ -47,6 +50,8 @@ public class Bookings {
 		this.amount = amount;
 		this.status=BookingStatus.COMPLETED;
 	}
+	
+	public Bookings(){}
 	
 	@PrePersist
 	public void setDate() {

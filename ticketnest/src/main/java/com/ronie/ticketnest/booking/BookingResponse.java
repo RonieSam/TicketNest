@@ -1,14 +1,19 @@
 package com.ronie.ticketnest.booking;
 
-import com.ronie.ticketnest.movieshow.MovieShows;
-import com.ronie.ticketnest.user.Users;
+import java.time.LocalDateTime;
+import java.util.List;
+
+import com.ronie.ticketnest.movie.MovieResponse;
+import com.ronie.ticketnest.movieshow.MovieShowResponse;
+import com.ronie.ticketnest.theatre.TheatreResponse;
 
 public record BookingResponse(
-		Long id,
-		Users user,
-		MovieShows show,
-		double amount,
-		BookingStatus status
-	) {
-
-}
+        Long id,
+        BookingStatus status,
+        MovieResponse movie,
+        TheatreResponse theatre,
+        MovieShowResponse show,
+        List<String> seats,
+        double amount,
+        LocalDateTime bookedAt
+) {}
