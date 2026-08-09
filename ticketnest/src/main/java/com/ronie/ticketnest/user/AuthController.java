@@ -58,24 +58,25 @@ public class AuthController {
 	}
 	
 	
+	@PostMapping("/auth/email-verification/otp")
+	public ResponseEntity<Void> sendEmailVerification(@RequestBody SendEmailVerificationDTO request) {
+		authService.sendVerificationOTP(request.email());
+		return ResponseEntity.ok().build();
+	}
+	
+	@PostMapping("/auth/email-verification/verify")
+	public ResponseEntity<Boolean> verifyEmail(@RequestBody VerifyEmailDTO request) {
+		boolean isVerified=authService.verifyEmail(request.email(),request.otp());
+		return ResponseEntity.ok().body(isVerified);
+	}
+	
 	
 	@PostMapping("/auth/signup")
 	public ResponseEntity<UserResponseDTO> signUpUser(@Valid @RequestBody CreateUserRequestDTO createUserRequest){
 		Users user=authService.signup(createUserRequest.name(), createUserRequest.email(), createUserRequest.password(), createUserRequest.role());
 		UserResponseDTO userResponse=new UserResponseDTO(user.getName(),user.getEmail(),user.getRole());
-		String accessToken=jwtService.generateAccessToken(user);
-		String accessCookie=jwtService.generateAccessCookie(accessToken);
-
-		String refreshToken = jwtService.generateRefreshToken(user);
-		authService.rotateRefreshToken(user, refreshToken);
-		String refreshCookie=jwtService.generateRefreshCookie(refreshToken);
-		
-		
-		
 		URI location=URI.create("users/"+user.getId());
 		return ResponseEntity.created(location)
-	            .header(HttpHeaders.SET_COOKIE, accessCookie)
-	            .header(HttpHeaders.SET_COOKIE, refreshCookie)
 	            .body(userResponse);	
 	}
 	

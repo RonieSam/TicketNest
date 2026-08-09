@@ -9,7 +9,9 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.ronie.ticketnest.exception.EmailNotVerifiedException;
 import com.ronie.ticketnest.exception.InvalidTokenException;
+import com.ronie.ticketnest.redis.RedisService;
 import com.ronie.ticketnest.security.JwtService;
 import com.ronie.ticketnest.security.RefreshTokenRepository;
 import com.ronie.ticketnest.security.RefreshTokens;
@@ -29,13 +31,17 @@ public class AuthService {
 	private final PasswordEncoder passwordEncoder;
 	private final JwtService jwtService;
 	private final RefreshTokenRepository refreshTokenRepository;
+	private final EmailService emailService;
+	private final RedisService redisService;
 	
-	AuthService(RefreshTokenRepository refreshTokenRepository,AuthenticationManager authManager,UserRepository userRepository,PasswordEncoder passwordEncoder,JwtService jwtService){
+	AuthService(EmailService emailService,RefreshTokenRepository refreshTokenRepository,AuthenticationManager authManager,UserRepository userRepository,PasswordEncoder passwordEncoder,JwtService jwtService, RedisService redisService){
 		this.authManager=authManager;
 		this.userRepository=userRepository;
 		this.passwordEncoder=passwordEncoder;
 		this.jwtService=jwtService;
 		this.refreshTokenRepository=refreshTokenRepository;
+		this.emailService=emailService;
+		this.redisService = redisService;
 	}
 	
 	public Users login(String email,String password) {
@@ -46,6 +52,7 @@ public class AuthService {
 			throw e;
 		}
 		Users user=userRepository.findByEmail(email);
+		if(!user.isEmailVerified())throw new EmailNotVerifiedException("Verify email");
 		return user;
 	}
 	
@@ -57,6 +64,19 @@ public class AuthService {
 		Users user=new Users(email,name,passwordEncoder.encode(password),role);
 		userRepository.save(user);
 		return user;
+	}
+	
+	public void sendVerificationOTP(String email) {
+		emailService.sendEmailVerification(email);
+	}
+	
+	
+	@Transactional
+	public boolean verifyEmail(String email,String otp) {
+		if(!redisService.VerifyOTP(email, otp))throw new EmailNotVerifiedException("OTP is not correct");
+		Users user=userRepository.findByEmail(email);
+		user.setEmailVerified(true);
+		return true;
 	}
 	
 	public Optional<RefreshTokens> validateRefreshToken(HttpServletRequest request) {

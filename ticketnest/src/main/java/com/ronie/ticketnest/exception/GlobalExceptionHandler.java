@@ -23,6 +23,11 @@ public class GlobalExceptionHandler {
 		return build(HttpStatus.UNAUTHORIZED,ex.getMessage());
 	}
 	
+	@ExceptionHandler(EmailNotVerifiedException.class)
+	public ResponseEntity<ErrorResponse> handleEmailNotVerified(EmailNotVerifiedException ex){
+		return build(HttpStatus.FORBIDDEN,ex.getMessage());
+	}
+	
 	@ExceptionHandler(EntityNotFoundException.class)
 	public ResponseEntity<ErrorResponse> handleEntityNotFound(EntityNotFoundException ex){
 		return build(HttpStatus.NOT_FOUND,ex.getMessage());

@@ -30,7 +30,7 @@ public class CustomSecurityConfiguration {
 		return http
 				.csrf(customizer->customizer.disable())
 				.authorizeHttpRequests(request->request
-						.requestMatchers("/auth/login","/auth/signup","/auth/logout","/auth/refresh","/auth/logout","/h2-console/**").permitAll()
+						.requestMatchers("/auth/**","/h2-console/**").permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")
 						.requestMatchers("/theater/**").hasAnyRole("ADMIN","THEATER_OWNER")
 						.anyRequest().authenticated())

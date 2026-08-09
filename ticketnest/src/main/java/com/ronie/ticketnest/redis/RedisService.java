@@ -1,6 +1,7 @@
 package com.ronie.ticketnest.redis;
 
 import java.time.Duration;
+import java.util.Objects;
 import java.util.concurrent.TimeUnit;
 
 import org.springframework.data.redis.core.RedisTemplate;
@@ -45,5 +46,19 @@ public class RedisService {
 	
 	public Long getLockExpiration(Long seatId,Long movieShowId) {
 		return redisTemplate.getExpire("seat_id_"+seatId+"-show_id_"+movieShowId,TimeUnit.SECONDS);
+	}
+	
+	public void setEmailVerificationOTP(String email,String otp) {
+		redisTemplate.delete("verify_"+email);
+		redisTemplate.opsForValue().set("verify_"+email,otp,Duration.ofMinutes(10));
+	}
+	
+	public boolean VerifyOTP(String email,String otp) {
+		String savedOtp=redisTemplate.opsForValue().get("verify_"+email);
+		return savedOtp!=null&&otp.equals(savedOtp);
+	}
+	
+	public void deleteEmailOTP(String email) {
+		redisTemplate.delete("verify_"+email);
 	}
 }

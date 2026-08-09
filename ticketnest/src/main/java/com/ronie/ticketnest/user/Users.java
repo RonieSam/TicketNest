@@ -24,6 +24,7 @@ public class Users {
 	private String passwordHash;
 	private UserRoles role;
 	private LocalDateTime createdAt;
+	private boolean isEmailVerified;
 	public Users(
 			@NotBlank(message = "Email cannot be empty or blank.") @Email(message = "Email is not valid.") String email,
 			@NotBlank @Size(min = 2, message = "Name must be atleast 2 characters long.") String name,
@@ -33,6 +34,7 @@ public class Users {
 		this.name = name;
 		this.passwordHash = passwordHash;
 		this.role = role;
+		this.isEmailVerified=false;
 	}
 	
 	public Users() {}
@@ -70,6 +72,14 @@ public class Users {
 	@PrePersist
 	public void setUserCreationTime() {
 		this.createdAt=LocalDateTime.now();
+	}
+
+	public boolean isEmailVerified() {
+		return isEmailVerified;
+	}
+
+	public void setEmailVerified(boolean isEmailVerified) {
+		this.isEmailVerified = isEmailVerified;
 	}
 	
 }
