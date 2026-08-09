@@ -16,9 +16,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class MovieShowController {
 	private final MovieShowService movieShowService;
+	private final MovieShowSeatService movieShowSeatService;
 	
-	MovieShowController(MovieShowService movieShowService){
+	
+	MovieShowController(MovieShowService movieShowService,MovieShowSeatService movieShowSeatService){
 		this.movieShowService=movieShowService;
+		this.movieShowSeatService=movieShowSeatService;
 	}
 	
 	@GetMapping("/shows/{id}")
@@ -47,6 +50,13 @@ public class MovieShowController {
 	public ResponseEntity<Void> delete(@PathVariable Long id) throws AccessDeniedException{
 		movieShowService.deleteMovieShow(id);
 		return ResponseEntity.noContent().build();
+	}
+	
+	@GetMapping("shows/seats/{id}")
+	public ResponseEntity<List<MovieShowSeatResponse>> getSeatLayout(@PathVariable Long id){
+		List<MovieShowSeatResponse> seats=movieShowSeatService.getSeats(id);
+		return ResponseEntity.ok()
+				.body(seats);
 	}
 	
 }

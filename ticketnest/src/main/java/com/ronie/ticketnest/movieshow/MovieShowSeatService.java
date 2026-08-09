@@ -32,8 +32,9 @@ public class MovieShowSeatService {
 		return seats;
 	}
 	
-	public List<MovieShowSeatResponse> getSeats(MovieShows movieShow){
-		 List<MovieShowSeats> seats=seatRepository.findAllByMovieShow(movieShow);
+	public List<MovieShowSeatResponse> getSeats(Long movieShowId){
+		
+		List<MovieShowSeats> seats=seatRepository.findAllByMovieShowId(movieShowId);
 		 return seats.stream().map((seat)->{
 			 MovieShowSeatStatus status=redisService.getStatus(seat.getId(), seat.getMovieShow().getId());
 			 Long lockExpiresIn=null;

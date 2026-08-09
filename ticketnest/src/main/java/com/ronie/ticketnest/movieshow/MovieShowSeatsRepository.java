@@ -14,6 +14,6 @@ public interface MovieShowSeatsRepository extends JpaRepository<MovieShowSeats,L
 		    MovieShowSeatStatus status
 		);
 	
-	List<MovieShowSeats> findAllByMovieShow(MovieShows show);
+	List<MovieShowSeats> findAllByMovieShowId(Long showId);
 
 }
