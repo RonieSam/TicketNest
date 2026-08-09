@@ -28,6 +28,12 @@ public class BookingController {
 				.body(booking);
 	}
 	
+	@PostMapping("/bookings/seat")
+	public ResponseEntity<Void> lockSeats(@RequestBody LockSeatDTO request){
+		bookingService.lockSeats(request);
+		return ResponseEntity.ok().build();
+	}
+	
 	@GetMapping("/bookings")
 	public ResponseEntity<List<BookingResponse>> getBookings(){
 		List<BookingResponse>  bookings=bookingService.getBookings();
