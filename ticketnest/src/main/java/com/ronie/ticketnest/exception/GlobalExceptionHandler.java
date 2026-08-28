@@ -71,7 +71,13 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(Exception.class)
 	public ResponseEntity<ErrorResponse> handleGeneric(Exception ex) {
-		return build(HttpStatus.INTERNAL_SERVER_ERROR, "Something went wrong. Please try again.");
+
+	    ex.printStackTrace();
+
+	    return build(
+	        HttpStatus.INTERNAL_SERVER_ERROR,
+	        ex.getMessage()
+	    );
 	}
 
 	private ResponseEntity<ErrorResponse> build(HttpStatus status, String message) {

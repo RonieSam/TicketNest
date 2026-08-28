@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
+import com.ronie.ticketnest.email.SendEmailVerificationDTO;
+import com.ronie.ticketnest.email.VerifyEmailDTO;
 import com.ronie.ticketnest.security.JwtService;
 import com.ronie.ticketnest.security.RefreshTokens;
 

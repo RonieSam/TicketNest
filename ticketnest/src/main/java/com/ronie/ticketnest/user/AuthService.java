@@ -9,6 +9,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import com.ronie.ticketnest.email.EmailService;
 import com.ronie.ticketnest.exception.EmailNotVerifiedException;
 import com.ronie.ticketnest.exception.InvalidTokenException;
 import com.ronie.ticketnest.redis.RedisService;

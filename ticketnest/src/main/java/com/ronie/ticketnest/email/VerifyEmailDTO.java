@@ -1,4 +1,4 @@
-package com.ronie.ticketnest.user;
+package com.ronie.ticketnest.email;
 
 public record VerifyEmailDTO(String email,String otp) {
 

@@ -30,7 +30,7 @@ public class CustomSecurityConfiguration {
 		return http
 				.csrf(customizer->customizer.disable())
 				.authorizeHttpRequests(request->request
-						.requestMatchers("/auth/**","/h2-console/**").permitAll()
+						.requestMatchers("/auth/**","/h2-console/**","/swagger-ui/**","/v3/api-docs").permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")
 						.requestMatchers("/theater/**").hasAnyRole("ADMIN","THEATER_OWNER")
 						.anyRequest().authenticated())

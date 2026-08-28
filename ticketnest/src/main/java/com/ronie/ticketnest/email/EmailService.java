@@ -1,9 +1,10 @@
-package com.ronie.ticketnest.user;
+package com.ronie.ticketnest.email;
 
 import java.util.Random;
 
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
 import com.ronie.ticketnest.exception.EmailNotVerifiedException;
@@ -23,6 +24,8 @@ public class EmailService {
 		this.redisService = redisService;
     }
     
+    
+    @Async
     public void sendEmailVerification(String email) {
     		String otp = String.format("%06d", new Random().nextInt(1_000_000));
     		try {
