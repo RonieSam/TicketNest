@@ -32,7 +32,7 @@ out/
 # Spring Boot
 target/
 .mvn/wrapper/maven-wrapper.jar
-
+application.properties
 # Java
 *.class
 
